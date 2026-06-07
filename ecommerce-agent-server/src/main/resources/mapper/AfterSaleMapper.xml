@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.agent.mapper.AfterSaleMapper">
+
+    <resultMap id="BaseResultMap" type="com.ecommerce.agent.entity.AfterSale">
+        <id column="id" property="id"/>
+        <result column="after_sale_no" property="afterSaleNo"/>
+        <result column="order_id" property="orderId"/>
+        <result column="order_item_id" property="orderItemId"/>
+        <result column="user_id" property="userId"/>
+        <result column="type" property="type"/>
+        <result column="reason" property="reason"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="refund_amount" property="refundAmount"/>
+        <result column="new_sku_id" property="newSkuId"/>
+        <result column="need_manual_review" property="needManualReview"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM after_sale
+        WHERE user_id = #{userId}
+        AND deleted = 0
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByAfterSaleNo" resultMap="BaseResultMap">
+        SELECT * FROM after_sale WHERE after_sale_no = #{afterSaleNo}
+    </select>
+
+</mapper>

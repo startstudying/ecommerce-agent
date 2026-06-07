@@ -1,0 +1,20 @@
+# Build output
+target/
+
+# OMC runtime state
+.omc/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+compile.log
+compile2.txt
+compile_errors.txt

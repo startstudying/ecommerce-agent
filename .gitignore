@@ -1,0 +1,38 @@
+# Dependencies and build output
+node_modules/
+dist/
+target/
+
+# Local runtime data
+uploads/
+*.log
+compile*.txt
+compile*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local agent/tooling state
+.omc/
+.omc/**
+.superpowers/
+.superpowers/**
+
+# Documentation and planning artifacts
+docs/
+docs/**
+specs/
+specs/**
+*.md
+progress.txt
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Nested git metadata from copied subprojects
+**/.git/

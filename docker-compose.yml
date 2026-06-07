@@ -1,0 +1,50 @@
+# 开发环境 Docker Compose
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ecommerce-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DB:-ecommerce_agent}
+      MYSQL_USER: ${MYSQL_USER:-ecommerce}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./ecommerce-agent-server/src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./ecommerce-agent-server/src/main/resources/db/schema-saas.sql:/docker-entrypoint-initdb.d/02-schema-saas.sql
+      - ./ecommerce-agent-server/src/main/resources/db/alter-add-tenant-fields.sql:/docker-entrypoint-initdb.d/03-tenant-fields.sql
+      - ./ecommerce-agent-server/src/main/resources/db/alter-add-trial-fields.sql:/docker-entrypoint-initdb.d/04-trial-fields.sql
+      - ./ecommerce-agent-server/src/main/resources/db/data.sql:/docker-entrypoint-initdb.d/05-data.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ecommerce-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: ecommerce-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ecommerce-net
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  ecommerce-net:
+    driver: bridge
